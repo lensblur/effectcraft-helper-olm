@@ -1,0 +1,12 @@
+effectcraft-helper-olm
+
+This work re-implements the behaviour of the following After Effects plug-ins by OLM Digital, Inc.
+(Copyright OLM Digital, Inc., licensed under the Apache License, Version 2.0,
+http://www.apache.org/licenses/LICENSE-2.0):
+
+  OLM Blur, OLM Directional Blur, OLM Radial Blur, OLM KiraKira, OLM Anti Anti Alias,
+  OLM Smoother 2, OLM Color Keep, OLM Color Key, OLM Distance Gradation, OLM UV Map,
+  OLM Toon Dilate.
+
+It was written from the behaviour of the compiled plug-ins, not from their source code. It is a
+separate implementation (Rust / WGSL) and is also offered under Apache-2.0.

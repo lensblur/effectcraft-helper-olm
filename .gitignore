@@ -1,0 +1,7 @@
+target/
+__pycache__/
+*.pyc
+# kept locally only
+NOTES.md
+tools/lift/
+tools/smoother_probe/

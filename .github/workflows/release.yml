@@ -1,0 +1,68 @@
+name: build
+
+# Builds the helper on Windows, Linux and macOS (Apple silicon and Intel). Push a tag like v1.9.5 to attach the zips to a GitHub release;
+# "Run workflow" (manual) only builds and keeps the zips as downloadable workflow artifacts.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x86_64
+            exe: effectcraft-helper-olm.exe
+            target: ""
+          - os: ubuntu-latest
+            name: linux-x86_64
+            exe: effectcraft-helper-olm
+            target: ""
+          - os: macos-latest
+            name: macos-arm64
+            exe: effectcraft-helper-olm
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            name: macos-x86_64
+            exe: effectcraft-helper-olm
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        shell: bash
+        run: |
+          if [ -n "${{ matrix.target }}" ]; then
+            rustup target add "${{ matrix.target }}"
+            cargo build --release --target "${{ matrix.target }}"
+          else
+            cargo build --release
+          fi
+      - name: Package
+        shell: bash
+        run: |
+          if [ -n "${{ matrix.target }}" ]; then dir="target/${{ matrix.target }}/release"; else dir="target/release"; fi
+          mkdir pkg
+          cp "$dir/${{ matrix.exe }}" LICENSE NOTICE README.md pkg/
+          cd pkg
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            7z a "../effectcraft-helper-olm-${{ matrix.name }}.zip" .
+          else
+            zip -r "../effectcraft-helper-olm-${{ matrix.name }}.zip" .
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: effectcraft-helper-olm-${{ matrix.name }}
+          path: effectcraft-helper-olm-${{ matrix.name }}.zip
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: effectcraft-helper-olm-${{ matrix.name }}.zip
