@@ -15,7 +15,7 @@
 //!  3. every output pixel looks up its polar coordinates and samples the blurred canvas
 //!     bilinearly, then *Brightness Gain* is applied to the straight colour (clamped at 1).
 //!
-//! The order of the floating-point operations follows the disassembly (see NOTES.md §13).
+//! The order of the floating-point operations follows the disassembly.
 //!
 //! Colour convention: like [`crate::dirblur`], the blur works on straight colour; the host's
 //! premultiplied frame is un-multiplied on the way in and multiplied again on the way out.

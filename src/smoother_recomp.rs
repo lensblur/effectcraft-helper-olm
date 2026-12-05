@@ -5,7 +5,6 @@
 //! random inputs next to the translated routine until
 //! there is no difference. The addresses in the comments are those of the original code.
 //!
-//! Status: see NOTES.md section 18 (done: 0x18000e350 `scan_left`, 0x18000e920 `scan_right`, the end classifier 0x180011670).
 #![allow(dead_code)]
 
 /// Edge flags of a frame: four bytes per pixel (0 left, 1 up, 2 up-left, 3 up-right); non-zero = the colour differs.
@@ -231,7 +230,7 @@ mod tests {
 
 // ---------------------------------------------------------------------------
 // Horizontal run handler "Z-step" (original 0x180010480, variant helper 0x18000efc0).
-// Verified against the lifted engine: 1033 cases, 0 mismatches (tools/smoother_probe/ft_h.rs).
+// Verified against the lifted engine: 1033 cases, 0 mismatches.
 // ---------------------------------------------------------------------------
 
 /// Which edge of the pixel a pass looks at. `Lower` = the edge between rows y and y+1 (0x180011710, the "horizontal run handler"),
@@ -298,8 +297,8 @@ pub fn handler_z(f: &Flags, pass: Pass,
 // ---------------------------------------------------------------------------
 // Left / right "edge" handlers (original 0x180010340 and 0x180010200 with their
 // helpers 0x18000f200 / 0x18000efc0 and weight tails 0x18000f550 / 0x18000f440).
-// Verified against the lifted engine on ~1.15 M random calls, 0 mismatches
-// (tools/smoother_probe/ft_h2.rs). `param` is the handler's float argument
+// Verified against the lifted engine on ~1.15 M random calls, 0 mismatches.
+// `param` is the handler's float argument
 // (1.0 from the dispatcher); the "extra" scale constant of the original is 0.2.
 // ---------------------------------------------------------------------------
 

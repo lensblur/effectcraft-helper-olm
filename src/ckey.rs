@@ -15,7 +15,7 @@
 //!   threshold of the colour, and the tolerance of the test is `threshold + eps`, where `eps`
 //!   is a few bits of rounding slack that depends on the bit depth / *Force Lower Precision*.
 //!
-//! Not in this module: Edge Thin / Edge Blur (see `NOTES.md`).
+//! Not in this module: Edge Thin / Edge Blur.
 
 pub type Px = [f32; 4];
 
