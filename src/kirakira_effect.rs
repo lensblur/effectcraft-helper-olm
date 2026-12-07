@@ -47,7 +47,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM KiraKira".into(),
-        category: "Stylize".into(),
+        category: "OLM".into(),
         version: "0.1.0".into(),
         author: "Port of OLM Digital's OLM KiraKira (Apache-2.0)".into(),
         description: "Star / streak glow: blurs bright areas along vertical, horizontal and diagonal directions and merges them with the source. Ramp colouring of the original is not available.".into(),

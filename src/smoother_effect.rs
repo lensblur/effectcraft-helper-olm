@@ -46,7 +46,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Smoother 2".into(),
-        category: "Stylize".into(),
+        category: "OLM".into(),
         version: "0.9.0".into(),
         author: "Port of OLM Digital's OLM Smoother v2 (Apache-2.0)".into(),
         description: "Morphological anti-aliasing for flat-colour artwork. Straight edges and 45-degree chains were checked against the original; alpha edges and thin features are approximations.".into(),

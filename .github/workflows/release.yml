@@ -1,6 +1,6 @@
 name: build
 
-# Builds the helper on Windows and Linux (macOS is not built: untested). Push a tag like v1.9.5 to attach the zips to a GitHub release;
+# Builds the helper on Windows and Linux (macOS is not built: untested). Push a tag like v1.9.6 to attach the zips to a GitHub release;
 # "Run workflow" (manual) only builds and keeps the zips as downloadable workflow artifacts.
 on:
   push:

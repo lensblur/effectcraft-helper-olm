@@ -11,7 +11,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Toon Dilate".into(),
-        category: "Stylize".into(),
+        category: "OLM".into(),
         version: "0.1.0".into(),
         author: "Port of OLM Digital's OLM Toon Dilate (Apache-2.0)".into(),
         description: "Dilates the fully opaque (alpha = 1) regions of the layer towards the transparent and semi-transparent pixels around them.".into(),

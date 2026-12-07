@@ -17,7 +17,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM UV Map".into(),
-        category: "Distort".into(),
+        category: "OLM".into(),
         version: "0.1.0".into(),
         author: "Port of OLM Digital's OLM UV Map (Apache-2.0)".into(),
         description: "Maps a texture layer onto the UV map this effect is applied to (red = U, green = V), with Nearest, Bilinear or Trilinear (mipmap) interpolation.".into(),

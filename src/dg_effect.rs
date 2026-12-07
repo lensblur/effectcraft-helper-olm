@@ -41,7 +41,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Distance Gradation".into(),
-        category: "Stylize".into(),
+        category: "OLM".into(),
         version: "0.1.1".into(),
         author: "Port of OLM Digital's OLM Distance Gradation (Apache-2.0)".into(),
         description: "Generates a colour gradation from the distance to the edge of the layer's alpha (inside, outside or both), with constant / linear / sphere / power interpolation and optional blur.".into(),

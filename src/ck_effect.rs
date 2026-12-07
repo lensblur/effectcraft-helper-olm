@@ -34,7 +34,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Color Keep".into(),
-        category: "Stylize".into(),
+        category: "OLM".into(),
         version: "1.0.0".into(),
         author: "Port of OLM Digital's OLM Color Keep (Apache-2.0)".into(),
         description: "Keeps only the pixels whose colour is in the list and makes everything else transparent (the inverse of a colour key).".into(),

@@ -104,7 +104,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Color Key".into(),
-        category: "Stylize".into(),
+        category: "OLM".into(),
         version: "0.2.0".into(),
         author: "Port of OLM Digital's OLM Color Key (Apache-2.0)".into(),
         description: "Keys out (or, with Color Keep, keeps) a list of colours, in RGB, HSV, Lab, YUV or YCrCb, with a threshold per colour or per component, and optional colour replacement. Edge Thin and Edge Blur (three distance types, three blur directions) are included.".into(),

@@ -1,7 +1,7 @@
 [package]
 name = "effectcraft-helper-olm"
 description = "EffectCraft external effect helper: OLM Blur, Directional Blur, Anti Anti Alias, Color Keep, Color Key (GPU), Distance Gradation, UV Map, Toon Dilate, KiraKira, Smoother 2 and Radial Blur (CPU, GPU for Zoom) (wgpu compute), ports of OLM Digital's After Effects plug-ins"
-version = "1.9.5"
+version = "1.9.6"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"

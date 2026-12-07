@@ -28,7 +28,7 @@ EffectCraft finds the program in any of these places:
 (The "settings folder" is where EffectCraft keeps its preferences; if EffectCraft runs in portable mode, it is `EffectCraftData` beside the executable.)
 Create the `helpers` folder if it does not exist. Then, in EffectCraft: **Effect ▸ Scan for Effect Helpers**. Helpers are never started
 automatically for safety; to start them on every launch, set the environment variable `EFFECTCRAFT_HELPERS=1`. The effects appear in the
-effects list under their usual categories (Blur & Sharpen, Stylize, Color Correction, Distort, ...). If something does not show up,
+effects list in their own category, **OLM**. If something does not show up,
 `Effect ▸ Scan for Effect Helpers` reports the error, and a helper that crashes three times is switched off (see EffectCraft's `docs/external-helpers.md`).
 To check that the helper itself runs and your GPU works, run it in a terminal with `--selftest` (it needs no EffectCraft).
 
@@ -194,7 +194,7 @@ Apache-2.0, see NOTICE.
 
 ## OLM Directional Blur (added in 1.1)
 
-Appears as **Blur & Sharpen ▸ OLM Directional Blur**. Parameters, groups and order follow the
+Appears as **OLM ▸ OLM Directional Blur**. Parameters, groups and order follow the
 original (Angle, Brightness Gain, Size Variation, Front/Back Blur Parameters, Noise Parameters with
 Noise Layer). Seed/Offset/Thickness stay visible when Noise Type is Layer (EffectCraft cannot hide
 parameters from a helper); they simply have no effect then.
@@ -217,7 +217,7 @@ Test it: `effectcraft-helper-olm --selftest` (GPU vs CPU for both effects) and
 
 ## OLM Anti Anti Alias (added in 1.2)
 
-Appears as **Stylize ▸ OLM Anti Anti Alias**. It snaps anti-aliased edges back to the flat colours
+Appears as **OLM ▸ OLM Anti Anti Alias**. It snaps anti-aliased edges back to the flat colours
 of a palette (useful for cel animation). The original has the same algorithm for 8, 16 and 32 bit;
 EffectCraft always hands over float frames, so there is one path here.
 
@@ -246,7 +246,7 @@ identical; the rest are edge pixels where two blend models score almost the same
 
 ## OLM Color Keep (added in 1.2)
 
-Appears as **Stylize ▸ OLM Color Keep**. The inverse of a colour key: it keeps the pixels whose
+Appears as **OLM ▸ OLM Color Keep**. The inverse of a colour key: it keeps the pixels whose
 colour is in the list and makes everything else transparent.
 
 Parameters: *Enabled Color Num* (1–200, default 1) and Color 1–200 (the first *Enabled Color Num*
@@ -305,14 +305,14 @@ enlarge a layer, so the result is cropped to the layer (add a bigger layer / pre
 
 ## OLM UV Map (added in 1.5.0)
 
-Appears as **Distort ▸ OLM UV Map**. Apply it to the UV map layer and pick the texture layer in **Texture**
+Appears as **OLM ▸ OLM UV Map**. Apply it to the UV map layer and pick the texture layer in **Texture**
 (red = U, green = V, V flipped). Interpolation Method: Nearest Neighbor, Bilinear, Trilinear (mipmaps,
 default); Smoothness (0..1) only matters for Trilinear. CPU implementation. EffectCraft resamples the texture
 layer to the UV map layer's size (centred), so use a texture with the same size as the UV map layer.
 
 ## OLM Smoother 2 (added in 1.6.0, CPU)
 
-**Stylize ▸ OLM Smoother 2**: morphological anti-aliasing of flat artwork (v1 sRGB / v2 Linear / v2 Oklab,
+**OLM ▸ OLM Smoother 2**: morphological anti-aliasing of flat artwork (v1 sRGB / v2 Linear / v2 Oklab,
 Smoothness, Extra Smooth, Smooth Range, Color Key, Gamma). The decision logic is a readable Rust re-implementation (`src/smoother_recomp.rs`) of the original's pattern engine, checked against a
 mechanical translation of the original code, and agrees with After Effects renders of the test charts to EXR precision. EffectCraft cannot hide parameters, so Gamma Correction is ignored for
 Oklab and the gamma colours only count in "Gamma Colors" mode. Developer mode:
@@ -320,14 +320,14 @@ Oklab and the gamma colours only count in "Gamma Colors" mode. Developer mode:
 
 ## OLM Toon Dilate (added in 1.7.0, CPU)
 
-Appears as **Stylize ▸ OLM Toon Dilate**. One parameter, **Search Radius** (0–100 px, default 2). Pixels whose alpha is
+Appears as **OLM ▸ OLM Toon Dilate**. One parameter, **Search Radius** (0–100 px, default 2). Pixels whose alpha is
 exactly 1.0 are the source; their colour (and alpha) is spread over the transparent and semi-transparent pixels around
 them, `ceil(radius × resolution scale)` pixels far (Chebyshev distance, computed by two chamfer passes like the
 original). Radius 0 returns the layer unchanged.
 
 ## OLM KiraKira (added in 1.8.0, CPU)
 
-Appears as **Stylize ▸ OLM KiraKira**. Star/streak glow: the Channel (Alpha, Luminance, RGB, Brightness) is raised to the
+Appears as **OLM ▸ OLM KiraKira**. Star/streak glow: the Channel (Alpha, Luminance, RGB, Brightness) is raised to the
 Strength exponent, blurred along Vertical / Horizontal / Diagonal / Diagonal 2 (rotated by Glow Rotation) and as a square
 Highlight, tinted with the direction colours, multiplied by Brightness Gain and merged with the source (Premultiply / Add).
 Blur Mode: Box, Approximated Gaussian, Gaussian, Exponential. **Not available:** the Ramp gradients of the original
@@ -338,7 +338,7 @@ Debug views always use the CPU path. `effectcraft-helper-olm --selftest` compare
 
 ## OLM Radial Blur (added in 1.9.0; CPU, GPU for Zoom)
 
-**Blur & Sharpen ▸ OLM Radial Blur**: Zoom or Rotation blur around Center with inner/outer Strength, Offset (+Mode),
+**OLM ▸ OLM Radial Blur**: Zoom or Rotation blur around Center with inner/outer Strength, Offset (+Mode),
 Edge Fade, Repeat Border, Ellipse Ratio/Angle, Quality, Brightness Gain, Size Variation and Noise (Smooth/Block/Layer).
 CPU reference (all cores, about 0.13 s for a 1280×720 Zoom blur at Quality 5 on two cores) plus a
 GPU path for the Zoom blur step (`src/radial.wgsl` + `src/radialgpu.rs`). The polar canvas, noise

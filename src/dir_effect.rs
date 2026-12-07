@@ -34,7 +34,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Directional Blur".into(),
-        category: "Blur & Sharpen".into(),
+        category: "OLM".into(),
         version: "1.0.0".into(),
         author: "Port of OLM Digital's OLM Directional Blur (Apache-2.0)".into(),
         description: "Directional blur that streaks the shapes of the layer along an angle.".into(),

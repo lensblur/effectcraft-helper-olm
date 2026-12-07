@@ -37,7 +37,7 @@ pub fn manifest() -> PluginManifest {
         api: 2,
         id: EFFECT_ID.into(),
         name: "OLM Radial Blur".into(),
-        category: "Blur & Sharpen".into(),
+        category: "OLM".into(),
         version: "1.0.0".into(),
         author: "Port of OLM Digital's OLM Radial Blur (Apache-2.0)".into(),
         description: "Radial (zoom) or rotational blur around a centre point that streaks the shapes of the layer.".into(),
