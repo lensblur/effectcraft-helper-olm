@@ -1,6 +1,6 @@
 name: build
 
-# Builds the helper on Windows and Linux (macOS is not built: untested). Push a tag like v1.9.6 to attach the zips to a GitHub release;
+# Builds the helper on Windows and Linux (macOS is not built: untested). Linux is built on Ubuntu 22.04 so it also runs on older glibc. Push a tag like v1.9.6 to attach the zips to a GitHub release;
 # "Run workflow" (manual) only builds and keeps the zips as downloadable workflow artifacts.
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
             name: windows-x86_64
             exe: effectcraft-helper-olm.exe
             target: ""
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             name: linux-x86_64
             exe: effectcraft-helper-olm
             target: ""
